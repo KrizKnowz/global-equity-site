@@ -1,0 +1,9 @@
+name,description,category,rows,bytes,sha256
+metrics.json,Aggregate portfolio results,Website exports,,2616,37fd08ff04085207888a859961b563edb66b1afc7c19f386c1044083d90bce5c
+exposures.json,Aggregate portfolio results,Website exports,,1093,189ecb0d3555387ff37ffa500ef58d3fb293e8f6d68dbacd9e453921f593a1d0
+backtest_report.html,Printable research overview,Methodology & checks,,1759,f038293386f46f26628943c510b67837718ed7c02742fd97c53bac8471019566
+monthly_performance.csv,"Net returns, drawdown, turnover and attribution by month",Website exports,131.0,16965,fddc3382551d1867f17d9add53aac8b2701fa399b40b8aa58c15ca781b33a7da
+nav_comparison.csv,"Setting 1, quant-only twin and Setting 2 growth of $100",Website exports,2831.0,175100,bbc1706ccb88cc45857759a5cb3c44b09401c351c80073bf329bd17d2ece000a
+comparison_metrics.csv,Performance and risk for the three notebook runs,Website exports,3.0,533,0ffdc9c726deed4c5a370118757e53a93ac19a47ce285ca3dba503d13bdf8f60
+gate_projections.csv,Saved six-month Gaussian before/after statistics for evaluated decisions,Website exports,21.0,5176,610f336467ddf18683c6889ebd62acb438639cb442fc7caf494c2729fb490379
+report_checks.json,"Reconciled holdings, NAV, costs and execution invariants",Methodology & checks,,78,a7fbd192618ca3c406b8edb1bd2af2d23e8ec81e856a389a75cf47572d90a02f
