@@ -82,18 +82,18 @@ async function distribution(viewToken) {
     return;
   }
   const momentum=data.forecast_model==="momentum";
-  const forecastLabel=momentum ? "Momentum return forecast" : "Archived FF6 return forecast";
-  const forecastMethod=momentum
+  const forecastLabel=data.forecast_label || (momentum ? "Momentum return forecast" : "Archived FF6 return forecast");
+  const forecastMethod=data.forecast_method || (momentum
     ? "Expected returns come from a momentum model using 12-to-1-month and recent one-month USD return ranks. It is refitted monthly using only completed historical training outcomes. Archived FF6 forecasts are used only where momentum inputs are unavailable."
-    : "Expected returns use archived factor estimates available on the selected date.";
+    : "Expected returns use archived factor estimates available on the selected date.");
   const rows=data.rows;
   const horizons={1:data,...data.horizons};
-  let horizon=Object.hasOwn(horizons,state.distributionHorizon) ? state.distributionHorizon : "1";
+  let horizon=Object.hasOwn(horizons,state.distributionHorizon) ? state.distributionHorizon : String(data.default_horizon || "1");
   let index=rows.findIndex(r=>r.date===state.distributionDate);
   if(index<0) index=rows.length-1;
   const controls=`<div class="distribution-controls"><div class="actions"><button class="button" id="distribution-prev" aria-label="Previous valuation day">←</button><label>Valuation date<select id="distribution-date">${rows.map((r,i)=>option(i,date(r.date))).join("")}</select></label><button class="button" id="distribution-next" aria-label="Next valuation day">→</button><label>Projection horizon<select id="distribution-horizon">${Object.entries(horizons).map(([key,value])=>option(key,value.label || "Next session")).join("")}</select></label></div><span id="distribution-status" class="badge"></span></div><div class="distribution-timeline"><span>${date(rows[0].date)}</span><input id="distribution-slider" type="range" min="0" max="${rows.length-1}" step="1" aria-label="Select a valuation day"><span>${date(rows.at(-1).date)}</span></div>`;
   $("#main").innerHTML=heading("Distribution","How each rebalance changes the portfolio’s return and risk outlook.",download("return_distribution_daily.csv","Daily comparisons ↓")+(data.horizons ? download("return_distribution_horizons.csv","3 & 6 months ↓") : "")+'<a class="button" id="distribution-execution" href="#execution">View execution ↗</a>')
-    +`<p class="note" id="distribution-forecast-model"><strong>${forecastLabel}</strong> &middot; Trained on completed historical outcomes; projections before costs.</p>`
+    +`<p class="note" id="distribution-forecast-model"><strong>${forecastLabel}</strong> &middot; ${esc(data.forecast_note || "Trained on completed historical outcomes; projections before costs.")}</p>`
     +panel("Explore a trading day","Before rebalancing uses the holdings before that day’s trades; after rebalancing uses the holdings after those trades. Both project forward from the same date over your chosen horizon.",controls)
     +`<div id="distribution-selected" aria-live="polite" aria-atomic="true"></div>`
     +`<div id="distribution-history">${distributionHistory(data,horizons[horizon])}</div>`
@@ -107,7 +107,8 @@ async function distribution(viewToken) {
     $("#distribution-date").value=String(index);$("#distribution-slider").value=String(index);
     $("#distribution-slider").setAttribute("aria-valuetext",date(row.date));
     $("#distribution-prev").disabled=index===0;$("#distribution-next").disabled=index===rows.length-1;
-    $("#distribution-status").textContent=row.initial_allocation ? "Initial allocation" : row.rebalanced ? "Rebalanced" : "No trades · holdings unchanged";
+    $("#distribution-status").textContent=row.badge || (row.initial_allocation ? "Initial allocation" : row.rebalanced ? "Rebalanced" : "No trades · holdings unchanged");
+    $("#distribution-status").classList?.toggle("warn",row.calibrated_gate==="reject");
     if(!row.curves){$("#distribution-selected").innerHTML=`<div class="note-box">${date(row.date)} · A distribution is unavailable because this date has insufficient simulation inputs.</div>`;return;}
     const legend=`<span class="legend"><span><i class="gross"></i>Before rebalancing</span><span><i></i>After rebalancing</span></span>`;
     const period=distributionPeriod(row),note=current.horizon_sessions>1 ? `<p class="note">${current.label} · ${current.horizon_sessions} sessions · Compounded projection at constant weights, before costs.</p>` : "";

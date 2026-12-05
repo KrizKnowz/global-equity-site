@@ -1,9 +1,23 @@
-name,description,category,rows,bytes,sha256
-metrics.json,Aggregate portfolio results,Website exports,,2616,37fd08ff04085207888a859961b563edb66b1afc7c19f386c1044083d90bce5c
-exposures.json,Aggregate portfolio results,Website exports,,1093,189ecb0d3555387ff37ffa500ef58d3fb293e8f6d68dbacd9e453921f593a1d0
-backtest_report.html,Printable research overview,Methodology & checks,,1759,f038293386f46f26628943c510b67837718ed7c02742fd97c53bac8471019566
-monthly_performance.csv,"Net returns, drawdown, turnover and attribution by month",Website exports,131.0,16965,fddc3382551d1867f17d9add53aac8b2701fa399b40b8aa58c15ca781b33a7da
-nav_comparison.csv,"Setting 1, quant-only twin and Setting 2 growth of $100",Website exports,2831.0,175100,bbc1706ccb88cc45857759a5cb3c44b09401c351c80073bf329bd17d2ece000a
-comparison_metrics.csv,Performance and risk for the three notebook runs,Website exports,3.0,533,0ffdc9c726deed4c5a370118757e53a93ac19a47ce285ca3dba503d13bdf8f60
-gate_projections.csv,Saved six-month Gaussian before/after statistics for evaluated decisions,Website exports,21.0,5176,610f336467ddf18683c6889ebd62acb438639cb442fc7caf494c2729fb490379
-report_checks.json,"Reconciled holdings, NAV, costs and execution invariants",Methodology & checks,,78,a7fbd192618ca3c406b8edb1bd2af2d23e8ec81e856a389a75cf47572d90a02f
+name,rows,bytes,description,sha256,category
+nav_daily.csv,2831.0,1288517,"Daily USD ledger, gross/net unit NAV and daily drawdowns",7ee2c86728ddb3f2a0d6edd6be07a7612b65c85d5a2aef74b114cd2d5cdc09a1,Portfolio records
+holdings_daily.csv,265846.0,28673226,Actual closing holdings for every session; signed fractions of NAV and USD notionals,648f063fe13bb0ef0c5c2d78ad3301f93c1c638d5d52b9a99d4881786a6d2999,Portfolio records
+holdings_monthly.csv,12306.0,1327254,Actual holdings at each month's last valuation,16d66deec5043de645c7820c89df0f082b9606435e653c2c12a0d9e75a668271,Portfolio records
+holdings_latest.csv,94.0,9955,Actual holdings at the last valuation,4ec15a94afdf20becc3369ab33e0cf0b8956955cc206e36772fc2740236cb6ed,Portfolio records
+trades.csv,13140.0,3731915,"Executed fills; positive buys include short covers, negative sells include short openings",6668a2ddd9819d898c8b2ee0bf01f5ac25709ffb6e51072cca6fe6c9edc62c7a,Portfolio records
+monthly_performance.csv,131.0,36116,"Compounded returns, month-end drawdowns, costs and traded-notional turnover",22ad1b1f536f7a65fd2e963fbe35bb77345e1fc4133da467d028e5db855ce04e,Portfolio records
+decisions.csv,131.0,147540,"Every month-end proposal, its gate or breach status and its execution outcome",65f3577f0fbc46433f8255fbfb8f9a8cf11249e5199ab5f10f167538a60073a1,Portfolio records
+execution_plans_daily.csv,13140.0,4111703,Automatic fractional share and limit plans at saved prices and FX; reconciled to backtest trade amounts,c8429e284edbd46449e4f2f688c987a0f65a8f9e9c5b055cbf98de6559a408d7,Portfolio records
+return_distribution_daily.csv,114.0,27785,"Next-session return distributions, expected shortfall and realized comparisons for every rebalance; before costs",73547422e4f6b3da505731ae274e2c2b6cfe1a3b69bfccf29f85d28c4fcf011f,Risk & attribution
+return_distribution_horizons.csv,228.0,94841,3- and 6-month return and expected-shortfall projections at constant weights; before costs,a91e5dbad29c572871aae98f15828e843230fb6153735f88f5b0729c88bb36d2,Risk & attribution
+return_distribution_calibration.csv,16.0,1766,Backtest-calibrated average return of each position type used to centre the projections; in-sample,cd9d2cebfabce51fd218892f8841fcba721f7fbf23f62ab1d8f0e03c114df764,Risk & attribution
+regional_exposures_daily.csv,11320.0,1140361,"Daily long, short-stock, index ETF and net exposure by region; fractions of NAV",1d859e5a092c7f7b9230385ff69c44268a3995e664d90b534e7aa8170401b75c,Risk & attribution
+pnl_daily.csv,2831.0,508340,"Daily gross P&L, trading costs, borrow and net P&L by book",f07e28a09529c31570a4f47043be62731b5ab8e7f4498fb1f747e5920f489346,Risk & attribution
+pnl_by_security.csv,1244.0,172542,"Security-level gross P&L, trading costs, borrow and net contribution over the run",56091d9b8e032baf3e569a1f1c5e7f023c70a89fee11d23414b2a00db9782b0d,Risk & attribution
+leg_returns_daily.csv,8493.0,1046568,"Daily exposure, P&L, costs and borrow for each book",60c3bd0d4adbb97d270376e0de9431a4aa7ffcf2329c9b7c6d3bc65ec0c3e5c8,Risk & attribution
+leg_returns_monthly.csv,393.0,79130,Monthly book returns and contributions on opening NAV,47d5b6183d1b8dcb30d0d107ad914d682c1b0779ab2f7368a00a4001f98e7c1e,Risk & attribution
+leg_summary.csv,3.0,702,Full-period book returns and contributions on initial NAV,bc48edce2eecd4de69958e0cecd6845b1b662fe26551ee2fa0b7f184aa069328,Risk & attribution
+risk_summary.csv,113.0,4174,Flattened tail risk and summary measures; rates use decimal fractions,75941c4d09841ed66dea3030f34c7045f871add413f99625693fe9a97eac8a8a,Risk & attribution
+config.json,,8797,Resolved engine and harness settings for this exact run,860094a8c7490fd174fc9824020ecb54353841af666205077529b9b76f541530,Methodology & audit
+validation.json,,1078,"Internal accounting, execution, attribution and constraint checks",50d0d127965c77c229326ef700d9bb05517f7abf3683ec2297c05fcdb201eb07,Methodology & audit
+provenance.json,,2602,"Run identity, input fingerprints, simulation settings and measurement definitions",93d3a253d45e0d52bc13f214b9bf28642e942a44a7707e7b5a5b86ed07259592,Methodology & audit
+backtest_report.html,,15890,"Standalone performance report, ready to print or save as PDF",a3d91c656aaf963cfb81a00e1a1c55b7c7d64471f0069627001ebaec905e42aa,Methodology & audit
