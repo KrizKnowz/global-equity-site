@@ -41,11 +41,11 @@ async function execution(viewToken) {
   const tickets=new Map(rows.flatMap(r=>r.trades.map((t,i)=>[`${r.date}:${i}`,backtestOrderTicket(t)])));let selectedOrder=0;
   const sharesText=value=>Number(value).toLocaleString('en-US',{maximumFractionDigits:6});
   const priceText=(value,currency)=>`${esc(currency)} ${Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6})}`;
-  $('#main').innerHTML=tabs+heading('Execution','Follow the daily orders through their simulated fills and into the backtest account.',download('trades.csv','All backtest trades ↓'))+
+  $('#main').innerHTML=tabs+heading('Execution','Follow the daily orders through their simulated fills and into the backtest account.')+
     panel('Ideal case · backtest execution','The saved execution dates, trade amounts and costs reproduce the published backtest.',
       `<div class="distribution-controls"><div class="actions"><button class="button" id="replay-prev" aria-label="Previous execution day">←</button><label>Execution date<select id="replay-date">${rows.map((r,i)=>option(i,date(r.date))).join('')}</select></label><button class="button" id="replay-next" aria-label="Next execution day">→</button></div><a class="button" id="replay-distribution" href="#distribution">View this day’s distribution ↗</a></div><div class="replay-stage" role="group" aria-label="Execution stage"><button class="button" id="replay-before">Before execution</button><button class="button primary" id="replay-fill">Apply saved fills</button><span id="replay-status" class="badge" aria-live="polite"></span></div>`)+
     '<div id="replay-account" aria-live="polite"></div>'+panel('Daily trade plan','Shares and limit prices are calculated automatically from the saved reference prices and FX.',
-      '<div id="replay-plan-summary" class="note-box"></div><div id="replay-orders"></div><p class="note">Fractional share estimates use the model’s adjusted reference prices. No lot or price-step rounding is applied.</p>', `<div class="actions">${download('execution_plans_daily.csv','All daily plans ↓')}<button class="button" id="replay-download">Selected day CSV ↓</button></div>`)+
+      '<div id="replay-plan-summary" class="note-box"></div><div id="replay-orders"></div><p class="note">Fractional share estimates use the model’s adjusted reference prices. No lot or price-step rounding is applied.</p>')+
     panel('Update a price · optional','The plan is ready. Enter a latest local price only if you want to update an estimate.',
       '<div id="replay-ticket"></div>')+
     '<details><summary>Portfolio & cash details</summary><div id="replay-holdings"></div></details>'+
@@ -93,10 +93,5 @@ async function execution(viewToken) {
   }
   $('#replay-prev').onclick=()=>render(index-1);$('#replay-next').onclick=()=>render(index+1);
   $('#replay-date').onchange=e=>render(e.target.value);$('#replay-before').onclick=()=>render(index,false);$('#replay-fill').onclick=()=>render(index,true);
-  $('#replay-download').onclick=()=>{
-    const row=rows[index], fields=['execution_date','decision_date','instrument_id','side','signed_order_usd','filled_usd','transaction_cost_usd','status','estimated_shares','suggested_limit','limit_currency','price_used','usd_per_unit','price_basis','planned_value_usd','difference_usd'];
-    const csv=[fields,...row.trades.map((t,i)=>{const ticket=tickets.get(`${row.date}:${i}`);return [row.date,t.decision_date,t.instrument_id,t.signed_notional>0?'buy':'sell',t.signed_notional,completed?t.absolute_notional:0,completed?t.transaction_cost:0,completed?'simulated_fill':'ready',ticket?.shares,ticket?.limit_price,ticket?.currency,ticket?.reference_price,ticket?.usd_per_unit,ticket?.price_basis,ticket?.reference_value_usd,ticket.available?ticket.reference_value_usd-t.absolute_notional:null];})].map(values=>values.map(v=>{let s=String(v??'');if(typeof v==='string' && /^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}).join(',')).join('\n');
-    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})), a=document.createElement('a');a.href=url;a.download=`ideal_execution_${row.date}_${completed?'filled':'before'}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
   globalThis.executionWorkspace?.bindTabs();render(index);
 }
