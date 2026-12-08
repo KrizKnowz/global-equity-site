@@ -1,12 +1,14 @@
 "use strict";
-/* Setup switch for the two GitHub Pages reports: factor neutral (site root) and dollar neutral
-   (dollar-neutral/). Other hosts, such as the Azure gateway, keep the single earlier report. */
+/* Setup switch for the two reports: factor neutral (site root) and dollar neutral (dollar-neutral/).
+   It runs on GitHub Pages, on the signed-in Azure gateway (which serves the same pages) and on
+   localhost previews. Other hosts keep the single earlier report. */
 (() => {
   const url = new URL(location.href);
   const setup = document.querySelector('meta[name="portfolio-setup"]')?.content || "factor-neutral";
   const preview = ["localhost", "127.0.0.1"].includes(url.hostname);
   const github = url.hostname === "krizknowz.github.io" && url.pathname.startsWith("/global-equity-site/");
-  if (!github && !preview) return;
+  const azure = ["quant.wealthryse.ai", "ibkrv2stg-rebalance.purplerock-8cff24a2.eastasia.azurecontainerapps.io"].includes(url.hostname);
+  if (!github && !azure && !preview) return;
   if (setup === "factor-neutral" && url.searchParams.get("setup") !== "earlier") {
     const alternate = new URL("dollar-neutral/", url);
     alternate.hash = url.hash;
